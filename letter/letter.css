@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+body {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d9afd9;
+background-image: linear-gradient(0deg, #d9afd9 0%, #97d9e1 100%);
+}
+
+.card {
+    width: 700px;
+    height: 300px;
+    background-color: #f5efe6;
+    color: #334756;
+    box-shadow: 0px 0px 22px 5px rgb(237, 237, 237);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 2.5em;
+    font-family: '楷体';
+    position: relative;
+    /* 使盒子具备透视效果 */
+    transform-style: preserve-3d;
+    transform: perspective(900px) rotateX(23deg);
+}
+.card::before,
+.card::after {
+    content: '';
+    width: 50%;
+    height: 100%;
+    color: #b7c4cf;
+    font-size: 40px;
+    position: absolute;
+    font-family: '华文行楷';
+
+}
+.card::before {
+    content: '写给小姐的';
+    left: 0;
+    top: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    transition: 2s;
+    transform-origin: left;
+}
+.card::after {
+    content: '一封邀请书信';
+    right: 0;
+    top: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    transform-origin: right;
+    transition: 2s;
+
+}
+
+.card:hover::before {
+    transform: rotateY(-180deg);
+}
+.card:hover::after {
+    transform: rotateY(180deg);
+}
+.content {
+    opacity: 0;
+    transition: 2s;
+}
+.card:hover .content {
+    opacity: 1;
+}
+/* 中间的字体样式有点丑  调一下 */
+.text {
+    color: #7D6E83;
+    margin-top: 45px;
+    font-family: '华文行楷';
+}
+.textTwo {
+    color: #7D6E83;
+    font-weight: bold;
+    font-size: 25px;
+    margin-top: 30px;
+}
+/* 神秘的box */
+#box {
+    position: absolute;
+    inset: 0;
+    z-index: -200;
+    opacity: 0;
+    color: #00ffd1;
+    box-sizing: border-box;
+    padding: 10vh 5vw 6vh;
+    width: 100vw;
+    height: 100vh;
+    text-align: center;
+    background-image: url(bac.png);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    font-size: 30px;
+    font-family: '华文行楷';
+    transition: opacity 7s;
+}
