@@ -5,7 +5,7 @@ card.addEventListener('click',function(){
 
 // 打字效果
 let i =0
-let str = '美丽的小姐，可以接受我的邀请，周末一起去吃饭吗？'
+let str = '周末有空吗？愿意一起出去吃个饭吗？你觉得云贵菜怎么样，吃菌子去'
 let strp = ''
 
 function print()
